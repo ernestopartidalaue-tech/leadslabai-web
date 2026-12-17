@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="{{ lang }}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ obj.seo_title|default:title }} | LeadsLab AI</title>
+<meta name="description" content="{{ obj.description|default:summary }}">
+{% if noindex %}<meta name="robots" content="noindex">{% endif %}
+<link rel="canonical" href="{{ canonical }}">
+<link rel="alternate" hreflang="{{ lang }}" href="{{ canonical }}">
+{% if alt %}<link rel="alternate" hreflang="{{ other }}" href="{{ origin }}{{ alt }}">{% endif %}
+<meta property="og:title" content="{{ title }}"><meta property="og:description" content="{{ summary }}"><meta property="og:url" content="{{ canonical }}">
+{% if image %}<meta property="og:image" content="{{ image }}">{% endif %}
+<script type="application/ld+json">{{ data|safe }}</script>
+<link rel="stylesheet" href="/static/site.css"></head>
+<body><header><a class="brand" href="{{ urls.0 }}">LeadsLab <strong>AI</strong></a>
+<nav>{% for url,label in nav %}<a {% if request.path == url %}aria-current="page"{% endif %} href="{{ url }}">{{ label }}</a>{% endfor %}</nav>
+{% if alt %}<a href="{{ alt }}">{{ other|slice:":2"|upper }}</a>{% endif %}
+<a class="btn" href="{{ urls.9 }}">{% if en %}Contact{% else %}Contacto{% endif %} →</a>
+<details class="mobile"><summary>Menú</summary><nav>{% for url,label in nav %}<a href="{{ url }}">{{ label }}</a>{% endfor %}</nav></details></header>
+<main>
+{% if i == 0 %}
+<section class="cover">
+<div><small>LeadsLab AI &nbsp; / &nbsp; {% if en %}Learning & business{% else %}Aprendizaje y empresa{% endif %}</small>
+<h1>{% if en %}How far can you go <em>with AI?</em>{% else %}¿Hasta dónde puedes llegar <em>con IA?</em>{% endif %}</h1>
+<p>{{ summary }}</p>{% if visual %}<img class="editorial" src="/photo/editorial/{{ visual.pk }}/" alt="{% if en %}{{ visual.alt_en }}{% else %}{{ visual.alt_es }}{% endif %}">{% endif %}</div>
+<aside><small>{% if en %}Choose your starting point{% else %}Elige tu punto de partida{% endif %}</small>
+{% for url,label,area in routes %}<a href="{{ url }}"><small>0{{ forloop.counter }} &nbsp; / &nbsp; {{ area }}</small><span>{{ label }} <b>→</b></span></a>{% endfor %}</aside>
+</section>
+<section class="feature"><small>{% if en %}For leaders{% else %}Para líderes{% endif %}</small>
+<a href="{{ urls.11 }}">{{ pages.11.2 }} →</a>
+<a class="btn" href="{{ urls.9 }}?topic=pilot">{% if en %}Ask about the business pilot{% else %}Consultar por el piloto empresarial{% endif %}</a></section>
+{% for entry in featured %}<a class="entry" href="{{ entry.get_absolute_url }}">{{ entry.company }} · {{ entry.title }} →</a>{% endfor %}
+{% else %}
+<section class="inside">
+<div><small><a href="{{ urls.0 }}">{{ pages.0.1 }}</a> / <a href="{{ urls|first }}{{ section }}/">{{ name }}</a></small>
+<h1>{{ title }}</h1><p>{{ summary }}</p>{% if visual %}<img class="editorial" src="/photo/editorial/{{ visual.pk }}/" alt="{% if en %}{{ visual.alt_en }}{% else %}{{ visual.alt_es }}{% endif %}">{% endif %}
+{% if next_url %}<a class="btn" href="{{ next_url }}">{{ next_text }} →</a>{% endif %}</div>
+<article>
+{% if form %}
+{% if messages %}{% for m in messages %}<h2 role="status">{{ m }}</h2>{% endfor %}{% else %}
+<form method="post">{% csrf_token %}{{ form.as_p }}<a href="{{ urls.10 }}">{{ pages.10.1 }}</a>
+<button>{% if en %}Send inquiry{% else %}Enviar consulta{% endif %} →</button></form>{% endif %}
+{% if wa %}<a href="https://wa.me/{{ wa }}">WhatsApp →</a>{% endif %}
+{% elif obj %}
+{% if image %}<img src="{{ image }}" alt="{{ obj.alt }}">{% endif %}
+{% if obj.author %}<strong>{{ obj.author }} · {{ obj.category }}</strong><p>{{ obj.bio }}</p>{% else %}
+<strong>{{ obj.company }} · {{ obj.sector }} · {{ obj.line }}</strong><p>{{ obj.service }} / {{ obj.stage }}</p>{{ obj.scope|linebreaks }}{{ obj.method|linebreaks }}{% endif %}
+<small>{{ obj.published|date:'Y-m-d' }} · {% if en %}Updated{% else %}Actualización{% endif %} {{ obj.updated|date:'Y-m-d' }}</small>
+{{ obj.body|linebreaks }}{{ obj.results|linebreaks }}{{ obj.learning|linebreaks }}
+{% if obj.testimony %}<blockquote>{{ obj.testimony }}</blockquote>{% endif %}
+{% if obj.sources %}<h2>{% if en %}Sources{% else %}Fuentes{% endif %}</h2>{{ obj.sources|urlize|linebreaks }}{% endif %}
+<a href="{{ urls.4 }}">{{ pages.4.1 }} →</a> · <a href="{{ urls.7 }}">Insights →</a>
+{% else %}
+<h2>{% if en %}In practice{% else %}En la práctica{% endif %}</h2><p>{{ example }}</p>
+<h2>{% if i == 8 %}LeadsLab AI{% elif en %}What to consider{% else %}Qué tener en cuenta{% endif %}</h2><p>{{ decision }}</p>
+{% endif %}</article></section>
+{% if tags and not obj %}<form class="filters"><input name="q" aria-label="Search" placeholder="{% if en %}Search{% else %}Buscar{% endif %}" value="{{ q }}"><select name="tag" aria-label="Filtro"><option value="">{% if en %}All{% else %}Todos{% endif %}</option>{% for t in tags %}<option {% if t == tag %}selected{% endif %}>{{ t }}</option>{% endfor %}</select>
+{% if services %}<select name="service" aria-label="Servicio"><option value="">{% if en %}Services{% else %}Servicios{% endif %}</option>{% for s in services %}<option {% if s == service %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>{% endif %}<button>{% if en %}Filter{% else %}Filtrar{% endif %}</button></form>{% endif %}
+{% for entry in items %}<a class="entry" href="{{ entry.get_absolute_url }}"><small>{{ entry.category }}{{ entry.company }}</small><h2>{{ entry.title }} →</h2>{{ entry.summary }}</a>{% empty %}{% if tags and not obj %}<p>{% if en %}No matches{% else %}Sin coincidencias{% endif %}</p>{% endif %}{% endfor %}
+{% endif %}</main>
+<footer><a href="{{ urls.0 }}">LeadsLab AI</a><a href="{{ urls.10 }}">{{ pages.10.1 }}</a><a href="{{ urls.9 }}">{{ pages.9.1 }} →</a></footer></body></html>
